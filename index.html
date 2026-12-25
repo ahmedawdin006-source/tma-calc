@@ -19,7 +19,8 @@
       --border: rgba(255, 255, 255, 0.12);
       --radius: 14px;
     }
-
+.brand-top { text-align: center; font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.6px; margin-bottom: 6px; }
+.brand-footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 16px; opacity: 0.9; }
     * {
       box-sizing: border-box;
       -webkit-tap-highlight-color: transparent;
@@ -238,6 +239,7 @@
 <body>
   <main class="app">
     <div class="header">
+      <div class="brand-top">S(44)</div>
       <h1>TMA Navigation Calculator</h1>
       <p>Course &amp; Range Equations (R = Negative, G = Positive)</p>
     </div>
@@ -437,6 +439,6 @@ Range = (${osa.toFixed(3)} + ${tsa.toFixed(3)}) / ${br} = ${range.toFixed(2)}</d
       });
     }
     </script>
-  
+  <div class="brand-footer">created by : A. abdelrazik</div>
 </body>
 </html>
