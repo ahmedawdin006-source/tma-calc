@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#0b1220" />
-  <title>TMA Calculator</title>
+  <title>TMA Calculator</title> 
+  <link rel="manifest" href="./manifest.json" />
   <style>
     :root {
       --bg: #0b1220;
@@ -429,5 +430,13 @@ Range = (${osa.toFixed(3)} + ${tsa.toFixed(3)}) / ${br} = ${range.toFixed(2)}</d
       `;
     }
   </script>
+    <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    </script>
+  
 </body>
 </html>
