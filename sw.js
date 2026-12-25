@@ -1,4 +1,4 @@
-const CACHE_NAME = 'tma-calc-v1';
+const CACHE_NAME = 'tma-calc-v2';
 const ASSETS = [
   './',
   './index.html',
