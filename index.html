@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b1220" />
+  <title>TMA Calculator</title>
+  <style>
+    :root {
+      --bg: #0b1220;
+      --card: #131d33;
+      --card-2: #192642;
+      --text: #eef4ff;
+      --muted: #9fb0cc;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --danger: #f87171;
+      --border: rgba(255, 255, 255, 0.12);
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+      background: linear-gradient(180deg, #090f1b 0%, var(--bg) 100%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 16px;
+    }
+
+    .app {
+      max-width: 520px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      margin: 0;
+      font-size: 1.35rem;
+      letter-spacing: 0.4px;
+    }
+
+    .header p {
+      margin: 4px 0 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      background: var(--card);
+      padding: 6px;
+      border-radius: var(--radius);
+      border: 1px solid var(--border);
+      margin-bottom: 14px;
+    }
+
+    .tab-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      padding: 12px 10px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #04101c;
+    }
+
+    .panel {
+      display: none;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .formula-box {
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 0.84rem;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .field {
+      margin-bottom: 12px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 0.88rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .input-row {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 8px;
+      align-items: center;
+    }
+
+    input[type="number"],
+    select {
+      width: 100%;
+      background: #0d1628;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px;
+      font-size: 1rem;
+      outline: none;
+    }
+
+    input[type="number"]:focus,
+    select:focus {
+      border-color: var(--accent);
+    }
+
+    .sign-toggle {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: #0d1628;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      height: 44px;
+    }
+
+    .sign-btn {
+      border: 0;
+      background: transparent;
+      color: var(--muted);
+      font-weight: 700;
+      padding: 0 14px;
+      cursor: pointer;
+    }
+
+    .sign-btn.active-r {
+      background: rgba(248, 113, 113, 0.22);
+      color: var(--danger);
+    }
+
+    .sign-btn.active-g {
+      background: rgba(34, 197, 94, 0.22);
+      color: var(--accent-2);
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 8px;
+      margin-top: 8px;
+    }
+
+    .btn-calc {
+      border: 0;
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 1rem;
+      font-weight: 800;
+      background: var(--accent-2);
+      color: #05180d;
+      cursor: pointer;
+    }
+
+    .btn-clear {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 13px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      background: transparent;
+      color: var(--text);
+      cursor: pointer;
+    }
+
+    .result {
+      margin-top: 14px;
+      background: var(--card-2);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+    }
+
+    .result-main {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .result-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      line-height: 1.5;
+      white-space: pre-line;
+    }
+
+    .error {
+      color: var(--danger);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <main class="app">
+    <div class="header">
+      <h1>TMA Navigation Calculator</h1>
+      <p>Course &amp; Range Equations (R = Negative, G = Positive)</p>
+    </div>
+
+    <div class="tabs" role="tablist">
+      <button id="tab-course" class="tab-btn active" type="button" onclick="switchTab('course')">Course</button>
+      <button id="tab-range" class="tab-btn" type="button" onclick="switchTab('range')">Range</button>
+    </div>
+
+    <!-- COURSE PANEL -->
+    <section id="panel-course" class="panel active" aria-labelledby="tab-course">
+      <div class="formula-box">
+        Course = Reverse Bearing - (±AOB) &nbsp;|&nbsp; Normalized to 0°–360°
+      </div>
+
+      <div class="field">
+        <label for="bearing">Bearing (0° – 360°)</label>
+        <input id="bearing" type="number" step="any" inputmode="decimal" placeholder="e.g. 090" />
+      </div>
+
+      <div class="field">
+        <label for="aob">AOB (Angle on the Bow)</label>
+        <div class="input-row">
+          <input id="aob" type="number" step="any" inputmode="decimal" placeholder="e.g. 45" />
+          <div class="sign-toggle" data-target="aob-sign">
+            <button type="button" class="sign-btn" data-val="R" onclick="setSign('aob', 'R', this)">R (-)</button>
+            <button type="button" class="sign-btn active-g" data-val="G" onclick="setSign('aob', 'G', this)">G (+)</button>
+          </div>
+        </div>
+        <input id="aob-sign" type="hidden" value="G" />
+      </div>
+
+      <div class="actions">
+        <button class="btn-calc" type="button" onclick="calcCourse()">Calculate Course</button>
+        <button class="btn-clear" type="button" onclick="clearCourse()">Clear</button>
+      </div>
+
+      <div class="result" id="course-result">
+        <div class="result-main">—</div>
+        <div class="result-sub">Enter Bearing and AOB to compute Course.</div>
+      </div>
+    </section>
+
+    <!-- RANGE PANEL -->
+    <section id="panel-range" class="panel" aria-labelledby="tab-range">
+      <div class="formula-box">
+        OSA = OS × SIN(RB) &nbsp;|&nbsp; TSA = TS × SIN(RB) &nbsp;|&nbsp; Range = (OSA + TSA) / BR
+      </div>
+
+      <div class="grid-2">
+        <div class="field">
+          <label for="os">Own Ship Speed (OS)</label>
+          <input id="os" type="number" step="any" inputmode="decimal" placeholder="e.g. 12" />
+        </div>
+        <div class="field">
+          <label for="ts">Target Speed (TS)</label>
+          <input id="ts" type="number" step="any" inputmode="decimal" placeholder="e.g. 15" />
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="rb">Relative Bearing (RB, deg)</label>
+        <div class="input-row">
+          <input id="rb" type="number" step="any" inputmode="decimal" placeholder="e.g. 30" />
+          <div class="sign-toggle">
+            <button type="button" class="sign-btn" data-val="R" onclick="setSign('rb', 'R', this)">R (-)</button>
+            <button type="button" class="sign-btn active-g" data-val="G" onclick="setSign('rb', 'G', this)">G (+)</button>
+          </div>
+        </div>
+        <input id="rb-sign" type="hidden" value="G" />
+      </div>
+
+      <div class="field">
+        <label for="br">Bearing Rate (BR, deg/unit)</label>
+        <input id="br" type="number" step="any" inputmode="decimal" placeholder="e.g. 0.5" />
+      </div>
+
+      <div class="actions">
+        <button class="btn-calc" type="button" onclick="calcRange()">Calculate Range</button>
+        <button class="btn-clear" type="button" onclick="clearRange()">Clear</button>
+      </div>
+
+      <div class="result" id="range-result">
+        <div class="result-main">—</div>
+        <div class="result-sub">Enter OS, TS, RB, and BR to compute Range.</div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function switchTab(tab) {
+      const isCourse = tab === 'course';
+      document.getElementById('tab-course').classList.toggle('active', isCourse);
+      document.getElementById('tab-range').classList.toggle('active', !isCourse);
+      document.getElementById('panel-course').classList.toggle('active', isCourse);
+      document.getElementById('panel-range').classList.toggle('active', !isCourse);
+    }
+
+    function setSign(prefix, val, btn) {
+      document.getElementById(`${prefix}-sign`).value = val;
+      const container = btn.parentElement;
+      container.querySelectorAll('.sign-btn').forEach((b) => {
+        b.classList.remove('active-r', 'active-g');
+      });
+      btn.classList.add(val === 'R' ? 'active-r' : 'active-g');
+    }
+
+    function norm360(deg) {
+      return ((deg % 360) + 360) % 360;
+    }
+
+    function toSigned(val, sign) {
+      const mag = Math.abs(val);
+      return sign === 'R' ? -mag : mag;
+    }
+
+    function calcCourse() {
+      const bearingRaw = parseFloat(document.getElementById('bearing').value);
+      const aobRaw = parseFloat(document.getElementById('aob').value);
+      const aobSign = document.getElementById('aob-sign').value;
+      const out = document.getElementById('course-result');
+
+      if (Number.isNaN(bearingRaw) || Number.isNaN(aobRaw)) {
+        out.innerHTML = `<div class="error">Please enter valid numbers for Bearing and AOB.</div>`;
+        return;
+      }
+
+      const reverseBearing = norm360(bearingRaw + 180);
+      const signedAob = toSigned(aobRaw, aobSign);
+      const course = norm360(reverseBearing - signedAob);
+
+      out.innerHTML = `
+        <div class="result-main">${course.toFixed(1)}°</div>
+        <div class="result-sub">Reverse Bearing: ${reverseBearing.toFixed(1)}°
+Signed AOB: ${signedAob >= 0 ? '+' : ''}${signedAob.toFixed(1)}° (${aobSign})
+Course = ${reverseBearing.toFixed(1)} - (${signedAob.toFixed(1)}) = ${course.toFixed(1)}°</div>
+      `;
+    }
+
+    function clearCourse() {
+      document.getElementById('bearing').value = '';
+      document.getElementById('aob').value = '';
+      document.getElementById('course-result').innerHTML = `
+        <div class="result-main">—</div>
+        <div class="result-sub">Enter Bearing and AOB to compute Course.</div>
+      `;
+    }
+
+    function calcRange() {
+      const os = parseFloat(document.getElementById('os').value);
+      const ts = parseFloat(document.getElementById('ts').value);
+      const rbRaw = parseFloat(document.getElementById('rb').value);
+      const rbSign = document.getElementById('rb-sign').value;
+      const br = parseFloat(document.getElementById('br').value);
+      const out = document.getElementById('range-result');
+
+      if ([os, ts, rbRaw, br].some(Number.isNaN)) {
+        out.innerHTML = `<div class="error">Please fill in OS, TS, RB, and BR with valid numbers.</div>`;
+        return;
+      }
+
+      if (br === 0) {
+        out.innerHTML = `<div class="error">Bearing Rate (BR) cannot be zero.</div>`;
+        return;
+      }
+
+      const signedRb = toSigned(rbRaw, rbSign);
+      const sinRb = Math.sin((signedRb * Math.PI) / 180);
+      const osa = os * sinRb;
+      const tsa = ts * sinRb;
+      const range = (osa + tsa) / br;
+
+      out.innerHTML = `
+        <div class="result-main">${range.toFixed(2)}</div>
+        <div class="result-sub">Signed RB: ${signedRb >= 0 ? '+' : ''}${signedRb.toFixed(1)}° (${rbSign})
+SIN(RB): ${sinRb.toFixed(4)}
+OSA: ${osa.toFixed(3)} | TSA: ${tsa.toFixed(3)}
+Range = (${osa.toFixed(3)} + ${tsa.toFixed(3)}) / ${br} = ${range.toFixed(2)}</div>
+      `;
+    }
+
+    function clearRange() {
+      document.getElementById('os').value = '';
+      document.getElementById('ts').value = '';
+      document.getElementById('rb').value = '';
+      document.getElementById('br').value = '';
+      document.getElementById('range-result').innerHTML = `
+        <div class="result-main">—</div>
+        <div class="result-sub">Enter OS, TS, RB, and BR to compute Range.</div>
+      `;
+    }
+  </script>
+</body>
+</html>
